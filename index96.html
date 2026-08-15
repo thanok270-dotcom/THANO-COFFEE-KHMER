@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>THANO COFFEE KHMER</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f8f9fa;color:#333}
+nav{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #ddd;position:sticky;top:0;z-index:1000}
+.logo{color:#2563eb;font-size:24px;font-weight:bold;text-decoration:none}
+.nav-links{display:flex;gap:20px;list-style:none}
+.nav-links a{color:#333;text-decoration:none;font-weight:bold}
+.nav-links a:hover{color:#2563eb}
+.hero{height:300px;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80");background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:center;align-items:center;color:white;text-align:center}
+.hero h1{font-size:40px;margin-bottom:10px}
+.hero p{font-size:20px}
+.container{max-width:1200px;margin:40px auto;padding:0 20px}
+.section-title{text-align:center;font-size:30px;margin-bottom:30px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #ddd;transition:.3s}
+.card:hover{transform:translateY(-5px)}
+.card-img{width:100%;height:230px;object-fit:cover}
+.card-body{padding:20px;text-align:center}
+.product-name{font-size:18px;font-weight:bold;margin-bottom:10px}
+.product-price{color:#2563eb;font-size:20px;font-weight:bold;margin-bottom:15px}
+.add-to-cart{width:100%;padding:11px;border:0;border-radius:6px;background:#2563eb;color:white;cursor:pointer;font-weight:bold}
+.add-to-cart:hover{background:#1d4ed8}
+.cart-box{display:none;position:fixed;top:75px;right:20px;width:350px;max-height:80vh;overflow-y:auto;background:white;padding:20px;border-radius:12px;box-shadow:0 5px 25px #aaa;z-index:2000}
+.cart-box h2{text-align:center;color:#2563eb;margin-bottom:15px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ddd}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:bold}
+.cart-item-price{color:#2563eb;font-weight:bold;margin-top:5px}
+.quantity{display:flex;align-items:center;gap:8px;margin-top:8px}
+.quantity button{width:28px;height:28px;border:0;background:#2563eb;color:white;border-radius:5px;cursor:pointer}
+.remove-btn{border:0;background:#ef4444;color:white;padding:7px 10px;border-radius:5px;cursor:pointer}
+.cart-total{margin-top:18px;padding-top:15px;border-top:2px solid #ddd;text-align:right;font-size:20px;font-weight:bold}
+.close-cart{width:100%;padding:10px;margin-top:15px;border:0;background:#ef4444;color:white;border-radius:6px;cursor:pointer}
+.empty-cart{text-align:center;color:#777;padding:20px 0}
+footer{background:#1f2937;color:white;text-align:center;padding:30px;margin-top:50px}
+footer p{margin:5px}
+@media(max-width:600px){
+nav{padding:14px 4%}
+.logo{font-size:18px}
+.nav-links{gap:10px}
+.nav-links a{font-size:12px}
+.hero{height:250px}
+.hero h1{font-size:28px}
+.hero p{font-size:16px}
+.cart-box{width:calc(100% - 30px);right:15px;top:65px}
+.product-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#" class="logo">THANO COFFEE KHMER</a>
+<ul class="nav-links">
+<li><a href="#">Home</a></li>
+<li><a href="#products">Menu</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="#" id="cart-count" onclick="showCart(event)">Cart (0)</a></li>
+</ul>
+</nav>
+
+<div class="cart-box" id="cart-box">
+<h2>🛒 Your Cart</h2>
+<div id="cart-items"><p class="empty-cart">Your cart is empty</p></div>
+<div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+<button class="close-cart" onclick="closeCart()">Close</button>
+</div>
+
+<header class="hero">
+<h1>WELCOME TO THANO COFFEE</h1>
+<p>Fresh Drinks • Good Taste • Quality</p>
+</header>
+
+<main class="container" id="products">
+<h2 class="section-title">THANO COFFEE MENU</h2>
+<div class="product-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Lemon Tea">
+<div class="card-body">
+<p class="product-name">THANO Lemon Tea</p>
+<p class="product-price">$2.50</p>
+<button class="add-to-cart" onclick="addToCart('THANO Lemon Tea',2.50)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://tse3.mm.bing.net/th/id/OIP.5A7BQIP6-U5LQHhgfdyQ1AHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" class="card-img" alt="Milk Coffee">
+<div class="card-body">
+<p class="product-name">THANO Milk Coffee</p>
+<p class="product-price">$2.50</p>
+<button class="add-to-cart" onclick="addToCart('THANO Milk Coffee',2.50)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://th.bing.com/th/id/R.df537d0210e2e544b409e320f2ba24a0?rik=ctBnt3I6YelinQ&pid=ImgRaw&r=0" class="card-img" alt="Oolong Tea">
+<div class="card-body">
+<p class="product-name">THANO Oolong Tea</p>
+<p class="product-price">$2.50</p>
+<button class="add-to-cart" onclick="addToCart('THANO Oolong Tea',2.50)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.-mHdiB3YkcXn7tdc2ODI7wHaEJ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" class="card-img" alt="Green Tea">
+<div class="card-body">
+<p class="product-name">THANO Green Tea</p>
+<p class="product-price">$2.50</p>
+<button class="add-to-cart" onclick="addToCart('THANO Green Tea',2.50)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.vecteezy.com/system/resources/previews/027/145/852/original/closeup-glass-of-passionfruit-drink-perfect-for-drink-catalog-ai-generated-png.png" class="card-img" alt="Passion Soda">
+<div class="card-body">
+<p class="product-name">THANO Passion Soda</p>
+<p class="product-price">$2.50</p>
+<button class="add-to-cart" onclick="addToCart('THANO Passion Soda',2.50)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://img.freepik.com/premium-photo/cup-steaming-coffee-latte-with-heartshaped-design-foam_136558-14879.jpg" class="card-img" alt="Coffee Latte">
+<div class="card-body">
+<p class="product-name">THANO Coffee Latte</p>
+<p class="product-price">$3.00</p>
+<button class="add-to-cart" onclick="addToCart('THANO Coffee Latte',3.00)">Add to Cart</button>
+</div>
+</div>
+
+</div>
+</main>
+
+<footer id="contact">
+<p>© 2026 THANO COFFEE</p>
+<p>Quality Drinks • Fresh Taste</p>
+<p>Contact: 📞 070 570 968</p>
+</footer>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+let product=cart.find(item=>item.name===name);
+if(product){product.quantity++}
+else{cart.push({name:name,price:price,quantity:1})}
+updateCart();
+alert(name+" added to cart!");
+}
+
+function updateCart(){
+let count=0,total=0;
+cart.forEach(item=>{
+count+=item.quantity;
+total+=item.price*item.quantity;
+});
+document.getElementById("cart-count").innerText=`Cart (${count})`;
+document.getElementById("cart-total").innerText=total.toFixed(2);
+displayCart();
+}
+
+function displayCart(){
+const cartItems=document.getElementById("cart-items");
+if(cart.length===0){
+cartItems.innerHTML=`<p class="empty-cart">Your cart is empty</p>`;
+return;
+}
+cartItems.innerHTML="";
+cart.forEach((item,index)=>{
+let subtotal=item.price*item.quantity;
+cartItems.innerHTML+=`
+<div class="cart-item">
+<div class="cart-item-info">
+<div class="cart-item-name">${item.name}</div>
+<div class="cart-item-price">$${item.price.toFixed(2)}</div>
+<div class="quantity">
+<button onclick="decreaseQuantity(${index})">−</button>
+<span>${item.quantity}</span>
+<button onclick="increaseQuantity(${index})">+</button>
+</div>
+<div style="margin-top:6px;font-size:14px;color:#555">Subtotal: $${subtotal.toFixed(2)}</div>
+</div>
+<button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+</div>`;
+});
+}
+
+function increaseQuantity(index){
+cart[index].quantity++;
+updateCart();
+}
+
+function decreaseQuantity(index){
+if(cart[index].quantity>1){cart[index].quantity--}
+else{cart.splice(index,1)}
+updateCart();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function showCart(event){
+event.preventDefault();
+document.getElementById("cart-box").style.display="block";
+displayCart();
+}
+
+function closeCart(){
+document.getElementById("cart-box").style.display="none";
+}
+
+updateCart();
+</script>
+</body>
+</html>
+
